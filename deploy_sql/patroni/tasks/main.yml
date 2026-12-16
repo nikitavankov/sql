@@ -17,7 +17,7 @@
     state: directory
     owner: postgres
     group: postgres
-    mode: '0755'
+    mode: "0755"
 
 - name: Build etcd hosts string
   ansible.builtin.set_fact:
@@ -29,7 +29,7 @@
     dest: /etc/patroni/config.yml
     owner: postgres
     group: postgres
-    mode: '0640'
+    mode: "0640"
   notify: restart patroni
 
 - name: Enable and start Patroni

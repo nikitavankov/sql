@@ -4,7 +4,7 @@
   become: true
   roles:
     - deploy_sql/repository
-    - deploy_sql/chrony 
+    - deploy_sql/chrony
     - deploy_sql/common
     - deploy_sql/etcd
     - deploy_sql/postgresql
