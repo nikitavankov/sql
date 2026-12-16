@@ -1,0 +1,27 @@
+global
+    maxconn 4000
+    daemon
+
+defaults
+    mode tcp
+    timeout connect 5000ms
+    timeout client 50000ms
+    timeout server 50000ms
+
+frontend pg_frontend
+    bind *:{{ haproxy_pg_port }}
+    default_backend pg_backend
+
+backend pg_backend
+    option httpchk GET /master
+    http-check expect status 200
+    default-server inter 3s fall 3 rise 2 on-marked-down shutdown-sessions
+{% for h in groups['sql_servers'] %}
+    server {{ hostvars[h]['inventory_hostname'] }} {{ hostvars[h]['ansible_host'] }}:5432 check port {{ patroni_restapi_port }}
+{% endfor %}
+
+listen stats
+    bind *:{{ haproxy_stats_port }}
+    mode http
+    stats enable
+    stats uri /
