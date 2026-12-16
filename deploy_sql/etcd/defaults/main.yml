@@ -1,0 +1,5 @@
+---
+etcd_version: "3.5.14"
+etcd_data_dir: "/var/lib/etcd"
+etcd_cluster_name: "pg-ha-cluster"
+etcd_initial_cluster_state: "new"
