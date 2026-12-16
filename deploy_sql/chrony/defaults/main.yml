@@ -1,0 +1,4 @@
+---
+chrony_timeservers:
+  - 192.168.1.165
+chrony_allow_network: "192.168.1.0/24"

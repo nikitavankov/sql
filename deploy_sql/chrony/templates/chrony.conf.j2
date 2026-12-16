@@ -1,0 +1,9 @@
+# Managed by Ansible
+{% for s in chrony_timeservers %}
+server {{ s }} iburst
+{% endfor %}
+
+driftfile /var/lib/chrony/drift
+makestep 1.0 3
+rtcsync
+logdir /var/log/chrony
