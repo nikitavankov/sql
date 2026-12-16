@@ -1,0 +1,7 @@
+---
+# defaults file for keepalived
+keepalived_vip: "192.168.0.100"
+keepalived_interface: "eth0"
+keepalived_router_id: 51
+keepalived_auth_pass: "PgHaVrrpPass"
+keepalived_priority_offset: 10
