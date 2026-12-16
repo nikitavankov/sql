@@ -1,0 +1,12 @@
+---
+- name: Apply common configuration to all nodes
+  hosts: all
+  become: true
+  roles:
+    - deploy_sql/repository
+    - deploy_sql/chrony 
+    - deploy_sql/common
+    - deploy_sql/etcd
+    - deploy_sql/postgresql
+    - deploy_sql/patroni
+    - deploy_sql/haproxy
