@@ -1,0 +1,11 @@
+---
+# defaults file for patroni
+patroni_scope: "pg-ha-cluster"
+patroni_namespace: "/service/"
+patroni_restapi_port: 8008
+patroni_superuser_username: "postgres"
+patroni_superuser_password: "changeme_superuser"
+patroni_replication_username: "replicator"
+patroni_replication_password: "changeme_replication"
+patroni_pg_data_dir: "/var/lib/pgsql/16/data"
+patroni_pg_bin_dir: "/usr/pgsql-16/bin"
