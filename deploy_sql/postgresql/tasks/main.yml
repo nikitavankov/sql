@@ -1,0 +1,16 @@
+---
+- name: Install PostgreSQL packages
+  ansible.builtin.dnf:
+    name:
+      - "postgresql{{ postgresql_version }}-server"
+      - "postgresql{{ postgresql_version }}-contrib"
+      - "postgresql{{ postgresql_version }}"
+    state: present
+
+- name: Initialize database (only if data dir empty)
+  ansible.builtin.command:
+    cmd: "/usr/pgsql-{{ postgresql_version }}/bin/initdb -D /var/lib/pgsql/{{ postgresql_version }}/data"
+    creates: "/var/lib/pgsql/{{ postgresql_version }}/data/PG_VERSION"
+  become_user: postgres
+  when: false
+  # Patroni выполнит initdb сам; этот шаг отключён
