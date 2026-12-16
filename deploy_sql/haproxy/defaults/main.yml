@@ -1,0 +1,4 @@
+---
+# defaults file for haproxy
+haproxy_pg_port: 5432
+haproxy_stats_port: 7000
